@@ -1,13 +1,11 @@
 class Solution {
     public int countPrimeSetBits(int left, int right) {
-
         int count = 0;
 
-        for (int i = left; i <= right; i++) {
+        for (int num = left; num <= right; num++) {
+            int setBits = Integer.bitCount(num);
 
-            int bits = Integer.bitCount(i);
-
-            if (isPrime(bits)) {
+            if (isPrime(setBits)) {
                 count++;
             }
         }
@@ -15,13 +13,12 @@ class Solution {
         return count;
     }
 
-    public boolean isPrime(int n) {
-
+    private boolean isPrime(int n) {
         if (n <= 1) {
             return false;
         }
 
-        for (int i = 2; i < n; i++) {
+        for (int i = 2; i * i <= n; i++) {
             if (n % i == 0) {
                 return false;
             }
